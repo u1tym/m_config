@@ -1,0 +1,62 @@
+DBはPostgreSQLで、既存で、レイアウトは以下
+
+create schema config;
+
+create table config.value (
+    id      int  not null,
+    keyword text not null,
+    value   text not null,
+    primary key (id, keyword)
+);
+
+
+DBの接続先は、.envで作成して。
+初期値は、
+Server: localhost
+Database: tamtdb
+Port: 5432
+Username: tamtuser
+Password: TAMTTAMT
+にして
+
+pythonで、型ヒント句付けて
+fastapiで以下を作成して。
+
+
+ユーザ設定値を管理するAPI
+config.value の id = 0 は、共通ユーザ
+keywordは、設定項目名
+valueは、設定値
+
+
+1) 設定値取得
+   config.value で、id=0で検索して、以下のレイアウトで返す
+   {
+     'key1':'value1',
+     'key2':'value1'
+   }
+
+2) 設定値更新
+   {
+     'id': 0,
+     'key1': 'value1'
+   }
+   idは、0以外が来たら、異常とする。
+   keyとvalueは複数可。指定されたkeyの値を更新する。
+
+その他
+現時点で想定しているkeywordとvalueの組
+
+keyword: calender-monthly-type
+value:   box  月次表示では、カレンダー表示をする
+         list 月次表示では、リスト形式で表示する
+
+keyword: calender-weekly-start
+value:   sunday カレンダー表示時、日曜始まりで表示する
+         monday カレンダー表示時、月曜始まりで表示する
+
+
+FastAPIの使い方について、README.mdに出力して
+DBとAPIの仕様について、API_CONFIG.mdに出力して。
+
+   
